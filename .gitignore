@@ -1,0 +1,7 @@
+en.subject.pdf
+42 EvalHub.pdf
+
+*.o
+objs/
+
+convert
