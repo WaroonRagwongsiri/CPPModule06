@@ -14,13 +14,6 @@
 # define SCALARCONVERTER_HPP
 
 # include <string>
-# include <iostream>
-# include <iomanip>
-# include <limits>
-# include <cerrno>
-# include <cstdlib>
-# include <cctype>
-# include <cmath>
 
 class ScalarConverter
 {
@@ -33,11 +26,5 @@ class ScalarConverter
 	public:
 		static void	convert(const std::string &literal);
 };
-
-bool isPseudo(const std::string &literal);
-bool isChar(const std::string &literal);
-bool isInt(const std::string &literal);
-bool isFloat(const std::string &literal);
-bool isDouble(const std::string &literal);
 
 #endif

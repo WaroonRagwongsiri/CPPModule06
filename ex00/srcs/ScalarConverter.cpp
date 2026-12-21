@@ -6,12 +6,17 @@
 /*   By: waroon <waroon@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 20:41:54 by waroon            #+#    #+#             */
-/*   Updated: 2026/12/19 22:01:48 by waroon           ###   ########.fr       */
+/*   Updated: 2026/12/21 17:46:17 by waroon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/ScalarConverter.hpp"
-
+#include <iostream>
+#include <limits>
+#include <cerrno>
+#include <cstdlib>
+#include <cctype>
+#include <cmath>
 
 ScalarConverter::ScalarConverter()
 {
@@ -32,6 +37,11 @@ ScalarConverter::~ScalarConverter()
 {
 }
 
+static bool isPseudo(const std::string &literal);
+static bool isChar(const std::string &literal);
+static bool isInt(const std::string &literal);
+static bool isFloat(const std::string &literal);
+static bool isDouble(const std::string &literal);
 static void printChar(char c);
 static void printFloat(float f);
 static void printDouble(double d);
@@ -102,7 +112,7 @@ static void convertFromFloat(const std::string &literal)
 	float f = static_cast<float>(std::strtod(literal.c_str(), NULL));
 	double d = static_cast<double>(f);
 
-	if (d < 0.0 || d > 127.0)
+	if (d <= -1.0 || d >= 128.0)
 		std::cout << "char: impossible" << std::endl;
 	else
 		printChar(static_cast<char>(f));
@@ -121,7 +131,7 @@ static void convertFromDouble(const std::string &literal)
 {
 	double d = std::strtod(literal.c_str(), NULL);
 
-	if (d < 0.0 || d > 127.0)
+	if (d <= -1.0 || d >= 128.0)
 		std::cout << "char: impossible" << std::endl;
 	else
 		printChar(static_cast<char>(d));
@@ -149,20 +159,20 @@ static void printImpossible(void)
 	std::cout << "double: impossible" << std::endl;
 }
 
-bool isPseudo(const std::string &literal)
+static bool isPseudo(const std::string &literal)
 {
 	return (literal == "-inf" || literal == "+inf" || literal == "nan"
 		|| literal == "-inff" || literal == "+inff" || literal == "nanf");
 }
 
-bool isChar(const std::string &literal)
+static bool isChar(const std::string &literal)
 {
 	return (literal.length() == 1
 		&& std::isprint(static_cast<unsigned char>(literal[0]))
 		&& !std::isdigit(static_cast<unsigned char>(literal[0])));
 }
 
-bool isInt(const std::string &literal)
+static bool isInt(const std::string &literal)
 {
 	if (literal.empty() || std::isspace(static_cast<unsigned char>(literal[0])))
 		return (false);
@@ -177,7 +187,7 @@ bool isInt(const std::string &literal)
 		&& val <= std::numeric_limits<int>::max());
 }
 
-bool isFloat(const std::string &literal)
+static bool isFloat(const std::string &literal)
 {
 	if (literal.empty()
 		|| std::isspace(static_cast<unsigned char>(literal[0]))
@@ -196,7 +206,7 @@ bool isFloat(const std::string &literal)
 		&& val <= std::numeric_limits<float>::max());
 }
 
-bool isDouble(const std::string &literal)
+static bool isDouble(const std::string &literal)
 {
 	if (literal.empty()
 		|| std::isspace(static_cast<unsigned char>(literal[0]))
