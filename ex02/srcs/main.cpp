@@ -6,7 +6,7 @@
 /*   By: waroon <waroon@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:08:01 by waroon            #+#    #+#             */
-/*   Updated: 2026/12/21 16:31:10 by waroon           ###   ########.fr       */
+/*   Updated: 2026/12/21 17:45:58 by waroon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,11 @@
 
 #include <iostream>
 #include <cstdlib>
+
+#define RED		"\033[31m"
+#define GREEN	"\033[32m"
+#define BLUE	"\033[34m"
+#define RESET	"\033[0m"
 
 Base *generate(void)
 {
@@ -29,12 +34,12 @@ Base *generate(void)
 
 void identify(Base* p)
 {
-	if (dynamic_cast<A *>(p))
-		std::cout << "actually A" << std::endl;
-	else if (dynamic_cast<B* >(p))
-		std::cout << "actually B" << std::endl;
-	else if (dynamic_cast<C* >(p))
-		std::cout << "actually C" << std::endl;
+	if (dynamic_cast<A *>(p) != NULL)
+		std::cout << RED "A" RESET << std::endl;
+	else if (dynamic_cast<B *>(p) != NULL)
+		std::cout << GREEN "B" RESET << std::endl;
+	else if (dynamic_cast<C *>(p) != NULL)
+		std::cout << BLUE "C" RESET << std::endl;
 }
 
 void identify(Base& p)
@@ -42,19 +47,22 @@ void identify(Base& p)
 	try
 	{
 		(void) dynamic_cast<A&>(p);
-		std::cout << "actually A" << std::endl;
+		std::cout << RED "A" RESET << std::endl;
+		return ;
 	}
 	catch (...) {}
 	try
 	{
 		(void) dynamic_cast<B&>(p);
-		std::cout << "actually B" << std::endl;
+		std::cout << GREEN "B" RESET << std::endl;
+		return ;
 	}
 	catch (...) {}
 	try
 	{
 		(void) dynamic_cast<C&>(p);
-		std::cout << "actually C" << std::endl;
+		std::cout << BLUE "C" RESET << std::endl;
+		return ;
 	}
 	catch (...) {}
 }
@@ -64,13 +72,22 @@ int main(void)
 	A a;
 	B b;
 	C c;
-	identify(&a);
+	std::cout << "Real" << std::endl;
 	identify(a);
-	std::cout << std::endl;
-	identify(&b);
+	identify(&a);
 	identify(b);
-	std::cout << std::endl;
-	identify(&c);
+	identify(&b);
 	identify(c);
+	identify(&c);
+	std::cout << std::endl;
+
+	std::cout << "Generated" << std::endl;
+	for (int i = 0; i < 5; i++)
+	{
+		Base *p = generate();
+		identify(p);
+		identify(*p);
+		delete p;
+	}
 	return (0);
 }
